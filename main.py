@@ -1,3 +1,4 @@
+import math
 import geometry_helper
 
 def get_positive_float_input(prompt: str) -> float:
@@ -5,7 +6,7 @@ def get_positive_float_input(prompt: str) -> float:
     while True:
         try:
             value = float(input(prompt))
-            if value <= 0:
+            if not math.isfinite(value) or value <= 0:
                 print("Eingabe muss positiv sein. Bitte erneut versuchen.")
             else:
                 return value
